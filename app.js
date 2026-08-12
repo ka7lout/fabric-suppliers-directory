@@ -357,12 +357,13 @@ function createSupplierCardHTML(supplier) {
                 </div>
             `;
         } else {
+            const escapedName = supplier.name.replace(/'/g, "\\'");
             return `
                 <div class="contact-action-row">
-                    <a href="tel:${c.phone}" class="btn-contact btn-phone" title="اتصال هاتفي">
+                    <button type="button" class="btn-contact btn-phone" onclick="requestCallConfirmation('${c.phone}', '${c.label}', '${escapedName}')">
                         <i class="fa-solid fa-phone-volume"></i>
                         <span>📞 ${c.label}: ${c.phone}</span>
-                    </a>
+                    </button>
                     <button class="btn-copy" onclick="copyToClipboard('${c.phone}')" title="نسخ الرقم">
                         <i class="fa-regular fa-copy"></i>
                     </button>
@@ -582,4 +583,49 @@ function setupEventListeners() {
             supplierModal.classList.add("hidden");
         }
     });
+
+    // Call Confirmation Handlers
+    cancelCallBtn.addEventListener("click", closeCallConfirmModal);
+    proceedCallBtn.addEventListener("click", () => {
+        if (pendingCallPhone) {
+            window.location.href = `tel:${pendingCallPhone}`;
+        }
+        closeCallConfirmModal();
+    });
+    callConfirmModal.addEventListener("click", (e) => {
+        if (e.target === callConfirmModal) {
+            closeCallConfirmModal();
+        }
+    });
+
+    // Disable pinch-zoom and gesture scale on mobile devices
+    document.addEventListener("gesturestart", (e) => {
+        e.preventDefault();
+    });
+    document.addEventListener("gesturechange", (e) => {
+        e.preventDefault();
+    });
+    document.addEventListener("gestureend", (e) => {
+        e.preventDefault();
+    });
+}
+
+// Call Confirmation Logic
+let pendingCallPhone = null;
+const callConfirmModal = document.getElementById("callConfirmModal");
+const confirmContactName = document.getElementById("confirmContactName");
+const confirmPhoneNum = document.getElementById("confirmPhoneNum");
+const cancelCallBtn = document.getElementById("cancelCallBtn");
+const proceedCallBtn = document.getElementById("proceedCallBtn");
+
+function requestCallConfirmation(phone, label, companyName) {
+    pendingCallPhone = phone;
+    confirmContactName.textContent = `${companyName} - ${label}`;
+    confirmPhoneNum.textContent = phone;
+    callConfirmModal.classList.remove("hidden");
+}
+
+function closeCallConfirmModal() {
+    callConfirmModal.classList.add("hidden");
+    pendingCallPhone = null;
 }

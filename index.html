@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, shrink-to-fit=no">
     <title>دليل موردين الأقمشة والأنواع - جسر السويس والمناطق المجاورة</title>
     
     <!-- SEO & Social Meta Tags -->
@@ -141,6 +141,25 @@
         </div>
     </div>
 
+    <!-- Call Confirmation Modal -->
+    <div id="callConfirmModal" class="modal-overlay hidden" tabindex="-1">
+        <div class="modal-card call-confirm-card">
+            <div class="confirm-icon">
+                <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <h3 class="confirm-title">تأكيد إجراء الاتصال الهاتفي</h3>
+            <p class="confirm-desc">هل ترغب بالفعل في الاتصال بـ <strong id="confirmContactName">...</strong>؟</p>
+            <div class="confirm-phone-num" id="confirmPhoneNum">01000000000</div>
+            
+            <div class="confirm-actions">
+                <button id="cancelCallBtn" class="btn-confirm-cancel">إلغاء</button>
+                <button id="proceedCallBtn" class="btn-confirm-call">
+                    <i class="fa-solid fa-phone"></i> الاتصال الآن
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Mobile Quick Navigation Footer -->
     <nav class="mobile-bottom-nav">
         <button class="nav-item active" id="navHome">
@@ -151,10 +170,6 @@
             <i class="fa-solid fa-heart"></i>
             <span>المفضلة</span>
         </button>
-        <a href="tel:01044448018" class="nav-item nav-quick-call">
-            <i class="fa-solid fa-phone-volume"></i>
-            <span>اتصال سريغ</span>
-        </a>
         <button class="nav-item" id="navShare">
             <i class="fa-solid fa-share-nodes"></i>
             <span>مشاركة</span>
