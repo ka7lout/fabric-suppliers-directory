@@ -1,74 +1,17 @@
 /**
  * دليل موردين الأقمشة والأنواع - JavaScript Application
- * Mobile-First Interactive Logic (Updated with Water Test Results & New Suppliers)
+ * (محدث بالبيانات الرسمية الكاملة واختبارات المياه الدقيقة)
  */
 
-// Suppliers Data Store
+// Suppliers Data Store - Strictly Verified Data
 const suppliersData = [
     {
         id: "c-1",
-        name: "شركة سيتا (C.i.T.A) / Nourtex",
-        tag: "ملابس طبية & جبردين",
-        address: "جسر السويس - شارع مصطفى بجوار مسجد مصطفى",
-        mapsQuery: "جسر السويس شارع مصطفى بجوار مسجد مصطفى",
-        category: ["جبردين", "ملابس طبية", "بوليستر", "وتربروف"],
-        minPrice: 65,
-        maxPrice: 130,
-        products: [
-            {
-                title: "جبردين ليكرا (ملابس طبية)",
-                desc: "متاح التصبيغ - ثوب 500 متر",
-                badges: [
-                    { type: "price", text: "قطاعي: 130 ج.م" },
-                    { type: "price", text: "جملة: 110 ج.م" },
-                    { type: "spec", text: "العرض: 160 سم", icon: "fa-ruler-horizontal" }
-                ]
-            },
-            {
-                title: "بالطو أبيض بوليستر",
-                desc: "خامة عالية الجودة للمستلزمات والبالطوهات الطبية",
-                badges: [
-                    { type: "price", text: "السعر: 65 ج.م" },
-                    { type: "waterproof", text: "💧 اجتاز اختبار الوتر بروف", icon: "fa-droplet" }
-                ]
-            }
-        ],
-        contacts: [
-            { label: "الاتصال المباشر", phone: "01044448018", type: "call" },
-            { label: "واتساب المبيعات", phone: "0122721844", type: "whatsapp", waNum: "20122721844" }
-        ]
-    },
-    {
-        id: "c-2",
-        name: "العالمية تكس (Al Alamia Tex)",
-        tag: "جبردين قطن 100%",
-        address: "جسر السويس - شارع 18 / الإسماعيلية - القنطرة غرب (شارع الجيش)",
-        mapsQuery: "جسر السويس شارع 18 العالمية تكس",
-        category: ["جبردين", "قطن"],
-        minPrice: 160,
-        maxPrice: 160,
-        products: [
-            {
-                title: "جبردين 28/15 (قطن 100%)",
-                desc: "أقطان ناعمة عالية الملمس والتحمل",
-                badges: [
-                    { type: "price", text: "السعر: 160 ج.م" },
-                    { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" }
-                ]
-            }
-        ],
-        contacts: [
-            { label: "الاتصال المباشر", phone: "01006794373", type: "call" },
-            { label: "إنستا باي / واتساب", phone: "01006794373", type: "whatsapp", waNum: "201006794373" }
-        ]
-    },
-    {
-        id: "c-3",
         name: "عسل تكس - عالم الكاجوال",
         tag: "جباردين بوليستر",
         address: "جسر السويس - ش أبو بكر الصديق (ثاني يمين من شارع 18 - عمارة 208)",
         mapsQuery: "جسر السويس شارع ابو بكر الصديق عماره 208",
-        category: ["جبردين", "بوليستر"],
+        category: ["جبردين", "بوليستر", "فاشل وتر بروف"],
         minPrice: 75,
         maxPrice: 75,
         products: [
@@ -76,9 +19,9 @@ const suppliersData = [
                 title: "جباردين بوليستر",
                 desc: "تشكيلة أقمشة الكاجوال والبنطلون والزي الموحد",
                 badges: [
-                    { type: "price", text: "السعر: 75 ج.م" },
+                    { type: "price", text: "السعر: 75 ج.م / متر" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
-                    { type: "fail", text: "❌ فشل في اختبار المياه", icon: "fa-circle-xmark" }
+                    { type: "fail", text: "❌ فشل في اختبار الوتر بروف", icon: "fa-circle-xmark" }
                 ]
             }
         ],
@@ -88,22 +31,22 @@ const suppliersData = [
         ]
     },
     {
-        id: "c-4",
-        name: "أيلا تكس (AYLA TEX)",
-        tag: "جباردين مبرد ووتربروف",
+        id: "c-2",
+        name: "شركة أيلا تكس (AYLA TEX)",
+        tag: "جباردين وتر بروف",
         address: "جسر السويس - شارع أبو بكر الصديق متفرع من شارع الـ 18 (أ/ يوسف)",
         mapsQuery: "جسر السويس شارع ابو بكر الصديق شارع 18",
-        category: ["جبردين", "ووتربروف"],
+        category: ["جبردين", "ووتربروف", "ناجح وتر بروف"],
         minPrice: 130,
         maxPrice: 130,
         products: [
             {
-                title: "جباردين مبرد ووتربروف",
-                desc: "مقاوم للماء عالي التميز للجاكيت والملابس الخاصة",
+                title: "جباردين وتر بروف ممتاز",
+                desc: "مقاوم للماء عالي الجودة للجاكيت والملابس الخاصة",
                 badges: [
                     { type: "price", text: "السعر: 130 ج.م / متر" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
-                    { type: "waterproof", text: "💧 اجتاز اختبار الوتر بروف", icon: "fa-droplet" }
+                    { type: "waterproof", text: "💧 نجح في اختبار الوتر بروف", icon: "fa-droplet" }
                 ]
             }
         ],
@@ -113,48 +56,124 @@ const suppliersData = [
         ]
     },
     {
-        id: "c-5",
-        name: "عبد الونش",
-        tag: "توريدات أقمشة & جبردين سبان",
-        address: "توريدات أقمشة - جسر السويس والمناطق المجاورة",
-        mapsQuery: "جسر السويس عبد الونش توريدات أقمشة",
-        category: ["جبردين", "سبان"],
-        minPrice: 97,
-        maxPrice: 97,
+        id: "c-3",
+        name: "شركة سيتا للتجارة والصناعة (C.i.T.A) / Nourtex",
+        tag: "بالطو أبيض & ملابس طبية",
+        address: "جسر السويس - شارع مصطفى بجوار مسجد مصطفى",
+        mapsQuery: "جسر السويس شارع مصطفى بجوار مسجد مصطفى",
+        category: ["جبردين", "ملابس طبية", "بوليستر", "ووتربروف", "ناجح وتر بروف", "فاشل وتر بروف"],
+        minPrice: 65,
+        maxPrice: 130,
         products: [
             {
-                title: "جبردين سبان",
-                desc: "خامة سبان متينة لتوريدات الملابس والزي الموحد",
+                title: "خامة بالطو أبيض بوليستر",
+                desc: "خامة ممتازة للبالطوهات والزي الطبي",
                 badges: [
-                    { type: "price", text: "السعر: 97 ج.م / متر" }
-                ]
-            }
-        ],
-        contacts: []
-    },
-    {
-        id: "c-6",
-        name: "مصانع المصرية السويسرية العجايب",
-        tag: "جباردين شام & بياده",
-        address: "فرع شبرا الخيمة (ش 15 مايو) / فرع جسر السويس (ش محمد إبراهيم)",
-        mapsQuery: "مصانع المصرية السويسرية العجايب شبرا الخيمة",
-        category: ["جبردين"],
-        minPrice: 0,
-        maxPrice: 0,
-        products: [
-            {
-                title: "جباردين شام",
-                desc: "كميات وتوريدات مصانع - ثوب 1920 متر",
-                badges: [
-                    { type: "spec", text: "1920 متر", icon: "fa-box-archive" },
-                    { type: "spec", text: "العرض: 160 سم", icon: "fa-ruler-horizontal" }
+                    { type: "price", text: "السعر: 65 ج.م" },
+                    { type: "waterproof", text: "💧 نجح في اختبار الوتر بروف", icon: "fa-droplet" }
                 ]
             },
             {
-                title: "جباردين بياده",
-                desc: "أقمشة بيادة متينة وقوية للغاية للزي الرسمي والشاق",
+                title: "جباردين ليكرا ملابس طبية",
+                desc: "متاح التصبيغ عندهم - الكمية والجملة لأكثر من 500 متر",
                 badges: [
-                    { type: "spec", text: "العرض: 160 سم", icon: "fa-ruler-horizontal" }
+                    { type: "price", text: "قطاعي: 130 ج.م" },
+                    { type: "price", text: "جملة: 115 ج.م (> 500م)" },
+                    { type: "spec", text: "العرض: 160 سم", icon: "fa-ruler-horizontal" },
+                    { type: "fail", text: "❌ فشل في اختبار الوتر بروف", icon: "fa-circle-xmark" }
+                ]
+            }
+        ],
+        contacts: [
+            { label: "الاتصال المباشر", phone: "01044448018", type: "call" },
+            { label: "واتساب المبيعات", phone: "01227321844", type: "whatsapp", waNum: "201227321844" }
+        ]
+    },
+    {
+        id: "c-4",
+        name: "شركة العالمية تكس (Al Alamia Tex)",
+        tag: "أقمشة قطن 100%",
+        address: "جسر السويس - شارع 18 / الإسماعيلية - القنطرة غرب (شارع الجيش)",
+        mapsQuery: "جسر السويس شارع 18 العالمية تكس",
+        category: ["جبردين", "قطن", "فاشل وتر بروف"],
+        minPrice: 155,
+        maxPrice: 160,
+        products: [
+            {
+                title: "جباردين 18-25 (قطن 100%)",
+                desc: "قطن خالص 100%",
+                badges: [
+                    { type: "price", text: "السعر: 160 ج.م" },
+                    { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
+                    { type: "fail", text: "❌ فشل في اختبار الوتر بروف", icon: "fa-circle-xmark" }
+                ]
+            },
+            {
+                title: "قطعة قطن 100%",
+                desc: "قطن خالص 100%",
+                badges: [
+                    { type: "price", text: "السعر: 155 ج.م" },
+                    { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
+                    { type: "fail", text: "❌ فشل في اختبار الوتر بروف", icon: "fa-circle-xmark" }
+                ]
+            }
+        ],
+        contacts: [
+            { label: "الاتصال المباشر", phone: "01006794373", type: "call" },
+            { label: "إنستا باي / واتساب", phone: "01006794373", type: "whatsapp", waNum: "201006794373" }
+        ]
+    },
+    {
+        id: "c-5",
+        name: "شركة عبده لانش",
+        tag: "توريدات أقمشة قطن",
+        address: "توريدات أقمشة - جسر السويس والمناطق المجاورة",
+        mapsQuery: "جسر السويس عبد لانش توريدات أقمشة",
+        category: ["قطن", "فاشل وتر بروف"],
+        minPrice: 160,
+        maxPrice: 160,
+        products: [
+            {
+                title: "قماش قطن 100%",
+                desc: "خامة قطن توريدات خاصة",
+                badges: [
+                    { type: "price", text: "السعر: 160 ج.م" },
+                    { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
+                    { type: "fail", text: "❌ فشل في اختبار الوتر بروف", icon: "fa-circle-xmark" }
+                ]
+            }
+        ],
+        contacts: [
+            { label: "أ/ عبده لانش", phone: "01093161599", type: "call" },
+            { label: "واتساب", phone: "01093161599", type: "whatsapp", waNum: "201093161599" }
+        ]
+    },
+    {
+        id: "c-6",
+        name: "مصانع العالمية (المصرية السويسرية العجايب)",
+        tag: "جباردين ناعم & سبان",
+        address: "فرع شبرا الخيمة (ش 15 مايو) / فرع جسر السويس (ش محمد إبراهيم)",
+        mapsQuery: "مصانع العالمية شبرا الخيمة",
+        category: ["جبردين", "سبان", "فاشل وتر بروف"],
+        minPrice: 61,
+        maxPrice: 97,
+        products: [
+            {
+                title: "جباردين ناعم",
+                desc: "خامة ناعمة لتوريدات المصانع والملابس",
+                badges: [
+                    { type: "price", text: "السعر: 61 ج.م / متر" },
+                    { type: "spec", text: "العرض: 160 سم", icon: "fa-ruler-horizontal" },
+                    { type: "fail", text: "❌ فشل في اختبار الوتر بروف", icon: "fa-circle-xmark" }
+                ]
+            },
+            {
+                title: "جباردين سبان",
+                desc: "خامة سبان متينة وعالية التحمل",
+                badges: [
+                    { type: "price", text: "السعر: 97 ج.م / متر" },
+                    { type: "spec", text: "العرض: 160 سم", icon: "fa-ruler-horizontal" },
+                    { type: "fail", text: "❌ فشل في اختبار الوتر بروف", icon: "fa-circle-xmark" }
                 ]
             }
         ],
@@ -237,9 +256,12 @@ function renderSuppliers() {
     let filtered = suppliersData.filter(item => {
         // Category Filter
         if (state.selectedCategory !== "all") {
-            if (state.selectedCategory === "وتربروف") {
+            if (state.selectedCategory === "ناجح") {
                 const isWater = item.products.some(p => p.badges.some(b => b.type === "waterproof"));
                 if (!isWater) return false;
+            } else if (state.selectedCategory === "فاشل") {
+                const isFail = item.products.some(p => p.badges.some(b => b.type === "fail"));
+                if (!isFail) return false;
             } else {
                 const matchesCat = item.category.some(c => c.includes(state.selectedCategory));
                 if (!matchesCat) return false;
