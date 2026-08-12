@@ -22,13 +22,14 @@ const suppliersData = [
                 badges: [
                     { type: "price", text: "السعر: 75 ج.م / متر" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
-                    { type: "fail", text: "❌ فشل في اختبار الوتر بروف", icon: "fa-circle-xmark" }
+                    { type: "fail", text: "❌ فشل في اختبار الوتر بروف", icon: "fa-circle-xmark" },
+                    { type: "waterproof", text: "⭐ يُنصح بالاتصال بأستاذ زكي", icon: "fa-star" }
                 ]
             }
         ],
         contacts: [
             { label: "أ/ محمد", phone: "01006578856", type: "call" },
-            { label: "أ/ زكي", phone: "01008245882", type: "call" }
+            { label: "أ/ زكي (يُنصح بالاتصال به ⭐)", phone: "01008245882", type: "call" }
         ]
     },
     {
