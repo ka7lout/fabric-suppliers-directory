@@ -640,18 +640,20 @@ function setupEventListeners() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Share Button
-    navShare.addEventListener("click", () => {
-        if (navigator.share) {
-            navigator.share({
-                title: "دليل موردين أقمشة الملابس الطبية - جسر السويس",
-                text: "دليل أسعار وبيانات تواصل موردي أقمشة السكرابات والبالطوهات الطبية في جسر السويس",
-                url: window.location.href
-            }).catch(() => {});
-        } else {
-            copyToClipboard(window.location.href);
-        }
-    });
+    // Share Button (if present)
+    if (navShare) {
+        navShare.addEventListener("click", () => {
+            if (navigator.share) {
+                navigator.share({
+                    title: "دليل موردين أقمشة الملابس الطبية - جسر السويس",
+                    text: "دليل أسعار وبيانات تواصل موردي أقمشة السكرابات والبالطوهات الطبية في جسر السويس",
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                copyToClipboard(window.location.href);
+            }
+        });
+    }
 
     // Modal Close (Supplier detail modal)
     closeModalBtn.addEventListener("click", () => {
