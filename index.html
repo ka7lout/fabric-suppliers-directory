@@ -160,6 +160,29 @@
         </div>
     </div>
 
+    <!-- Image Sample Viewer Modal -->
+    <div id="imageViewerModal" class="modal-overlay hidden" tabindex="-1">
+        <div class="image-modal-container">
+            <button id="closeImgModalBtn" class="img-modal-close-btn" aria-label="إغلاق الصورة">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="image-modal-header">
+                <span class="image-modal-title" id="imgModalTitle">عينة القماش</span>
+                <span class="image-modal-counter" id="imgModalCounter">1 / 1</span>
+            </div>
+            <div class="image-wrapper">
+                <img id="modalImgDisplay" src="" alt="عينة القماش" class="modal-img-content">
+                <button id="prevImgBtn" class="img-nav-btn prev-btn hidden" aria-label="الصورة السابقة">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <button id="nextImgBtn" class="img-nav-btn next-btn hidden" aria-label="الصورة التالية">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+            <div id="imgThumbnails" class="img-thumbnails-row"></div>
+        </div>
+    </div>
+
     <!-- Mobile Quick Navigation Footer -->
     <nav class="mobile-bottom-nav">
         <button class="nav-item active" id="navHome">

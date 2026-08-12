@@ -1,9 +1,9 @@
 /**
  * دليل موردين الأقمشة والأنواع - JavaScript Application
- * (محدث بالبيانات الرسمية الدقيقة للملابس الطبية والسكرابات والبالطوهات)
+ * (مع عرض صور عينات الأقمشة المعالجة خلفية البلور وقفل النافذة عبر X حصراً)
  */
 
-// Suppliers Data Store - Strictly Medical Fabrics & Raw Data Only
+// Suppliers Data Store - Strictly Verified Data & Sample Images
 const suppliersData = [
     {
         id: "c-1",
@@ -18,6 +18,7 @@ const suppliersData = [
             {
                 title: "جباردين بوليستر",
                 desc: "",
+                images: ["images/عسل تكس جباردين بوليستر.JPG", "images/عسل تكس.jpg"],
                 badges: [
                     { type: "price", text: "السعر: 75 ج.م / متر" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
@@ -43,6 +44,7 @@ const suppliersData = [
             {
                 title: "جباردين وتر بروف",
                 desc: "",
+                images: ["images/ايلا تكس.jpg"],
                 badges: [
                     { type: "price", text: "السعر: 130 ج.م / متر" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
@@ -68,6 +70,7 @@ const suppliersData = [
             {
                 title: "خامة بالطو أبيض بوليستر",
                 desc: "",
+                images: ["images/بوليستر سيتا .jpg", "images/سيتا بوليستر 2 .JPG"],
                 badges: [
                     { type: "price", text: "السعر: 65 ج.م" },
                     { type: "waterproof", text: "💧 نجح في اختبار الوتر بروف", icon: "fa-droplet" }
@@ -76,6 +79,7 @@ const suppliersData = [
             {
                 title: "جباردين ليكرا ملابس طبية",
                 desc: "متاح التصبيغ - سعر الجملة للكميات فوق 500 متر",
+                images: ["images/جباردين ليكرا سيتا.JPG", "images/جبردين ليكرا سيتا .jpg", "images/سيتا.jpg"],
                 badges: [
                     { type: "price", text: "قطاعي: 130 ج.م" },
                     { type: "price", text: "جملة: 115 ج.م (> 500م)" },
@@ -102,6 +106,7 @@ const suppliersData = [
             {
                 title: "جباردين 18-25 (قطن 100%)",
                 desc: "",
+                images: ["images/جباردين 28-15 العالمية.jpg", "images/العالمية.jpg"],
                 badges: [
                     { type: "price", text: "السعر: 160 ج.م" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
@@ -111,6 +116,7 @@ const suppliersData = [
             {
                 title: "قطعة قطن 100%",
                 desc: "",
+                images: ["images/جباردين قطن العالمية .jpg", "images/العالمية2.jpg"],
                 badges: [
                     { type: "price", text: "السعر: 155 ج.م" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
@@ -136,6 +142,7 @@ const suppliersData = [
             {
                 title: "قماش قطن 100%",
                 desc: "",
+                images: ["images/قطن عبده لانش.jpg"],
                 badges: [
                     { type: "price", text: "السعر: 160 ج.م" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
@@ -161,6 +168,7 @@ const suppliersData = [
             {
                 title: "جباردين ناعم",
                 desc: "",
+                images: ["images/مصانع المصرية السويسرية.jpg"],
                 badges: [
                     { type: "price", text: "السعر: 61 ج.م / متر" },
                     { type: "spec", text: "العرض: 160 سم", icon: "fa-ruler-horizontal" },
@@ -170,6 +178,7 @@ const suppliersData = [
             {
                 title: "جباردين سبان",
                 desc: "",
+                images: ["images/مصانع المصرية السويسرية.jpg"],
                 badges: [
                     { type: "price", text: "السعر: 97 ج.م / متر" },
                     { type: "spec", text: "العرض: 160 سم", icon: "fa-ruler-horizontal" },
@@ -211,10 +220,30 @@ const favFilterBtn = document.getElementById("favFilterBtn");
 const toastContainer = document.getElementById("toastContainer");
 const supplierModal = document.getElementById("supplierModal");
 const closeModalBtn = document.getElementById("closeModalBtn");
-const modalContent = document.getElementById("modalContent");
 const navHome = document.getElementById("navHome");
 const navFavs = document.getElementById("navFavs");
 const navShare = document.getElementById("navShare");
+
+// Image Viewer Elements
+const imageViewerModal = document.getElementById("imageViewerModal");
+const closeImgModalBtn = document.getElementById("closeImgModalBtn");
+const modalImgDisplay = document.getElementById("modalImgDisplay");
+const imgModalTitle = document.getElementById("imgModalTitle");
+const imgModalCounter = document.getElementById("imgModalCounter");
+const prevImgBtn = document.getElementById("prevImgBtn");
+const nextImgBtn = document.getElementById("nextImgBtn");
+const imgThumbnails = document.getElementById("imgThumbnails");
+
+// Call Confirmation Elements
+const callConfirmModal = document.getElementById("callConfirmModal");
+const confirmContactName = document.getElementById("confirmContactName");
+const confirmPhoneNum = document.getElementById("confirmPhoneNum");
+const cancelCallBtn = document.getElementById("cancelCallBtn");
+const proceedCallBtn = document.getElementById("proceedCallBtn");
+
+let pendingCallPhone = null;
+let currentImageSet = [];
+let currentImgIndex = 0;
 
 // Initialization
 document.addEventListener("DOMContentLoaded", () => {
@@ -320,27 +349,38 @@ function createSupplierCardHTML(supplier) {
 
     const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(supplier.mapsQuery)}`;
 
-    const productsHTML = supplier.products.map(p => `
-        <div class="product-card-item">
-            <div class="product-header">
-                <span class="product-name"><i class="fa-solid fa-sheet-plastic text-accent"></i> ${p.title}</span>
+    const productsHTML = supplier.products.map(p => {
+        const hasImages = p.images && p.images.length > 0;
+        const imagesAttr = hasImages ? JSON.stringify(p.images).replace(/"/g, '&quot;') : '';
+        const escapedTitle = p.title.replace(/'/g, "\\'");
+
+        return `
+            <div class="product-card-item">
+                <div class="product-header">
+                    <span class="product-name"><i class="fa-solid fa-sheet-plastic text-accent"></i> ${p.title}</span>
+                </div>
+                ${p.desc ? `<p class="product-desc">${p.desc}</p>` : ''}
+                <div class="specs-grid">
+                    ${p.badges.map(b => {
+                        let extraClass = '';
+                        if (b.type === 'price') extraClass = 'badge-price';
+                        else if (b.type === 'waterproof') extraClass = 'badge-waterproof';
+                        else if (b.type === 'fail') extraClass = 'badge-fail';
+                        return `
+                            <span class="badge ${extraClass}">
+                                ${b.icon ? `<i class="fa-solid ${b.icon}"></i>` : ''} ${b.text}
+                            </span>
+                        `;
+                    }).join("")}
+                </div>
+                ${hasImages ? `
+                    <button type="button" class="btn-view-sample" onclick="openImageViewer(${imagesAttr}, '${escapedTitle}')">
+                        <i class="fa-solid fa-image"></i> 🖼️ عرض عينة القماش
+                    </button>
+                ` : ''}
             </div>
-            ${p.desc ? `<p class="product-desc">${p.desc}</p>` : ''}
-            <div class="specs-grid">
-                ${p.badges.map(b => {
-                    let extraClass = '';
-                    if (b.type === 'price') extraClass = 'badge-price';
-                    else if (b.type === 'waterproof') extraClass = 'badge-waterproof';
-                    else if (b.type === 'fail') extraClass = 'badge-fail';
-                    return `
-                        <span class="badge ${extraClass}">
-                            ${b.icon ? `<i class="fa-solid ${b.icon}"></i>` : ''} ${b.text}
-                        </span>
-                    `;
-                }).join("")}
-            </div>
-        </div>
-    `).join("");
+        `;
+    }).join("");
 
     const contactsHTML = supplier.contacts && supplier.contacts.length > 0 ? supplier.contacts.map(c => {
         if (c.type === "whatsapp") {
@@ -406,6 +446,44 @@ function createSupplierCardHTML(supplier) {
             </div>
         </div>
     `;
+}
+
+// Image Viewer Functions
+function openImageViewer(images, title) {
+    if (!images || images.length === 0) return;
+    currentImageSet = images;
+    currentImgIndex = 0;
+    imgModalTitle.textContent = title;
+    updateImgDisplay();
+    imageViewerModal.classList.remove("hidden");
+}
+
+function updateImgDisplay() {
+    modalImgDisplay.src = encodeURI(currentImageSet[currentImgIndex]);
+    imgModalCounter.textContent = `${currentImgIndex + 1} / ${currentImageSet.length}`;
+
+    if (currentImageSet.length > 1) {
+        prevImgBtn.classList.remove("hidden");
+        nextImgBtn.classList.remove("hidden");
+        imgThumbnails.innerHTML = currentImageSet.map((img, idx) => `
+            <img src="${encodeURI(img)}" class="thumb-img ${idx === currentImgIndex ? 'active' : ''}" onclick="selectImgIndex(${idx})">
+        `).join("");
+    } else {
+        prevImgBtn.classList.add("hidden");
+        nextImgBtn.classList.add("hidden");
+        imgThumbnails.innerHTML = "";
+    }
+}
+
+function selectImgIndex(idx) {
+    currentImgIndex = idx;
+    updateImgDisplay();
+}
+
+function closeImageViewer() {
+    imageViewerModal.classList.add("hidden");
+    currentImageSet = [];
+    currentImgIndex = 0;
 }
 
 // Copy to Clipboard Utility
@@ -574,7 +652,7 @@ function setupEventListeners() {
         }
     });
 
-    // Modal Close
+    // Modal Close (Supplier detail modal)
     closeModalBtn.addEventListener("click", () => {
         supplierModal.classList.add("hidden");
     });
@@ -582,6 +660,24 @@ function setupEventListeners() {
         if (e.target === supplierModal) {
             supplierModal.classList.add("hidden");
         }
+    });
+
+    // Image Viewer Modal CLOSE ONLY ON X BUTTON CLICK!
+    closeImgModalBtn.addEventListener("click", closeImageViewer);
+
+    prevImgBtn.addEventListener("click", () => {
+        currentImgIndex = (currentImgIndex - 1 + currentImageSet.length) % currentImageSet.length;
+        updateImgDisplay();
+    });
+
+    nextImgBtn.addEventListener("click", () => {
+        currentImgIndex = (currentImgIndex + 1) % currentImageSet.length;
+        updateImgDisplay();
+    });
+
+    // PREVENT CLOSING IMAGE MODAL WHEN CLICKING OUTSIDE OR ON OVERLAY!
+    imageViewerModal.addEventListener("click", (e) => {
+        // e.stopPropagation() ensures clicking backdrop does NOT close the modal!
     });
 
     // Call Confirmation Handlers
@@ -611,13 +707,6 @@ function setupEventListeners() {
 }
 
 // Call Confirmation Logic
-let pendingCallPhone = null;
-const callConfirmModal = document.getElementById("callConfirmModal");
-const confirmContactName = document.getElementById("confirmContactName");
-const confirmPhoneNum = document.getElementById("confirmPhoneNum");
-const cancelCallBtn = document.getElementById("cancelCallBtn");
-const proceedCallBtn = document.getElementById("proceedCallBtn");
-
 function requestCallConfirmation(phone, label, companyName) {
     pendingCallPhone = phone;
     confirmContactName.textContent = `${companyName} - ${label}`;
