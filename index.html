@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دليل موردين الأقمشة والأنواع - جسر السويس والمناطق المجاورة</title>
+    
+    <!-- SEO & Social Meta Tags -->
+    <meta name="description" content="دليل شامل لموردي ومصانع الأقمشة في جسر السويس والمناطق المجاورة. أسعار الجملة والقطاعي، أنواع الأقمشة، وبيانات التواصل والواتساب والخرائط المباشرة.">
+    <meta name="keywords" content="أقمشة, موردين أقمشة, جسر السويس, جبردين, ملابس طبية, ووتربروف, قطن, بوليستر, قماش فرنسي">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons for Rich Mobile UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Main Header & Hero Banner -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="top-bar">
+                <div class="brand">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <div>
+                        <h1 class="brand-title">دليل موردي الأقمشة</h1>
+                        <p class="brand-subtitle">جسر السويس والمناطق المجاورة</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="icon-btn" title="تبديل الوضع">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button id="favFilterBtn" class="icon-btn badge-btn" title="المفضلة">
+                        <i class="fa-solid fa-heart"></i>
+                        <span id="favCount" class="badge-count">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-description">
+                <p><i class="fa-solid fa-bolt text-accent"></i> تجميع مباشر لأسعار القماش، العرض، العناوين، والتواصل الفوري عبر الاتصال والواتساب والخرائط</p>
+            </div>
+
+            <!-- Search & Quick Filters Container -->
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="ابحث باسم الشركة، نوع القماش، العنوان، أو السعر..." autocomplete="off">
+                    <button id="clearSearchBtn" class="clear-btn hidden" aria-label="مسح البحث">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="filter-pills" id="categoryPills">
+                    <button class="pill active" data-category="all">
+                        <i class="fa-solid fa-layer-group"></i> الكل (<span id="countAll">0</span>)
+                    </button>
+                    <button class="pill" data-category="جبردين">
+                        <i class="fa-solid fa-tag"></i> جبردين
+                    </button>
+                    <button class="pill" data-category="ملابس طبية">
+                        <i class="fa-solid fa-user-doctor"></i> ملابس طبية
+                    </button>
+                    <button class="pill" data-category="ووتربروف">
+                        <i class="fa-solid fa-droplet-slash"></i> ووتربروف
+                    </button>
+                    <button class="pill" data-category="قطن">
+                        <i class="fa-solid fa-feather"></i> قطن 100%
+                    </button>
+                    <button class="pill" data-category="بوليستر">
+                        <i class="fa-solid fa-shirt"></i> بوليستر
+                    </button>
+                    <button class="pill" data-category="فرنساوي">
+                        <i class="fa-solid fa-star"></i> فرنساوي
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Directory Content Container -->
+    <main class="main-container">
+        
+        <!-- Controls & Stats Bar -->
+        <div class="results-bar">
+            <div class="results-count">
+                عرض <span id="displayedCount" class="highlight-num">6</span> من إجمالي <span id="totalCount" class="highlight-num">6</span> موردين
+            </div>
+            <div class="sort-controls">
+                <label for="sortSelect"><i class="fa-solid fa-arrow-down-short-wide"></i> ترتيب:</label>
+                <select id="sortSelect">
+                    <option value="default">الافتراضي</option>
+                    <option value="name-asc">اسم الشركة (أ - ي)</option>
+                    <option value="price-asc">الأقل سعراً</option>
+                    <option value="price-desc">الأعلى سعراً</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="cards-grid" id="suppliersGrid">
+            <!-- Dynamic Supplier Cards Injected via JavaScript -->
+        </div>
+
+        <!-- Empty State View -->
+        <div id="emptyState" class="empty-state hidden">
+            <div class="empty-icon">
+                <i class="fa-solid fa-magnifying-glass-minus"></i>
+            </div>
+            <h3>لم يتم العثور على نتائج matching</h3>
+            <p>جرب البحث بكلمة أخرى أو قم بإلغاء تصفية الفئات</p>
+            <button id="resetSearchBtn" class="btn btn-primary">
+                <i class="fa-solid fa-rotate-right"></i> إعادة ضبط البحث
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Quick Detail Modal -->
+    <div id="supplierModal" class="modal-overlay hidden" tabindex="-1">
+        <div class="modal-card">
+            <button id="closeModalBtn" class="modal-close-btn" aria-label="إغلاق">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalContent">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Quick Navigation Footer -->
+    <nav class="mobile-bottom-nav">
+        <button class="nav-item active" id="navHome">
+            <i class="fa-solid fa-store"></i>
+            <span>الموردين</span>
+        </button>
+        <button class="nav-item" id="navFavs">
+            <i class="fa-solid fa-heart"></i>
+            <span>المفضلة</span>
+        </button>
+        <a href="tel:01044448018" class="nav-item nav-quick-call">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>اتصال سريغ</span>
+        </a>
+        <button class="nav-item" id="navShare">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span>مشاركة</span>
+        </button>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p><i class="fa-solid fa-circle-check text-success"></i> تم إعداد هذه الصفحة وتحديثها بناءً على البطاقات والعينات المرفقة لموردي جسر السويس.</p>
+            <p class="footer-sub">مصممة خصيصاً للاستخدام السهل والسريع على الهواتف والأجهزة الذكية 📱</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
