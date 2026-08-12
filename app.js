@@ -1,13 +1,13 @@
 /**
  * دليل موردين الأقمشة والأنواع - JavaScript Application
- * (محدث بالبيانات الرسمية الكاملة واختبارات المياه الدقيقة)
+ * (محدث بالبيانات الرسمية الدقيقة للملابس الطبية والسكرابات والبالطوهات)
  */
 
-// Suppliers Data Store - Strictly Verified Data
+// Suppliers Data Store - Strictly Medical Fabrics & Raw Data Only
 const suppliersData = [
     {
         id: "c-1",
-        name: "عسل تكس - عالم الكاجوال",
+        name: "عسل تكس",
         tag: "جباردين بوليستر",
         address: "جسر السويس - ش أبو بكر الصديق (ثاني يمين من شارع 18 - عمارة 208)",
         mapsQuery: "جسر السويس شارع ابو بكر الصديق عماره 208",
@@ -17,7 +17,7 @@ const suppliersData = [
         products: [
             {
                 title: "جباردين بوليستر",
-                desc: "تشكيلة أقمشة الكاجوال والبنطلون والزي الموحد",
+                desc: "",
                 badges: [
                     { type: "price", text: "السعر: 75 ج.م / متر" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
@@ -41,8 +41,8 @@ const suppliersData = [
         maxPrice: 130,
         products: [
             {
-                title: "جباردين وتر بروف ممتاز",
-                desc: "مقاوم للماء عالي الجودة للجاكيت والملابس الخاصة",
+                title: "جباردين وتر بروف",
+                desc: "",
                 badges: [
                     { type: "price", text: "السعر: 130 ج.م / متر" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
@@ -67,7 +67,7 @@ const suppliersData = [
         products: [
             {
                 title: "خامة بالطو أبيض بوليستر",
-                desc: "خامة ممتازة للبالطوهات والزي الطبي",
+                desc: "",
                 badges: [
                     { type: "price", text: "السعر: 65 ج.م" },
                     { type: "waterproof", text: "💧 نجح في اختبار الوتر بروف", icon: "fa-droplet" }
@@ -75,7 +75,7 @@ const suppliersData = [
             },
             {
                 title: "جباردين ليكرا ملابس طبية",
-                desc: "متاح التصبيغ عندهم - الكمية والجملة لأكثر من 500 متر",
+                desc: "متاح التصبيغ - سعر الجملة للكميات فوق 500 متر",
                 badges: [
                     { type: "price", text: "قطاعي: 130 ج.م" },
                     { type: "price", text: "جملة: 115 ج.م (> 500م)" },
@@ -101,7 +101,7 @@ const suppliersData = [
         products: [
             {
                 title: "جباردين 18-25 (قطن 100%)",
-                desc: "قطن خالص 100%",
+                desc: "",
                 badges: [
                     { type: "price", text: "السعر: 160 ج.م" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
@@ -110,7 +110,7 @@ const suppliersData = [
             },
             {
                 title: "قطعة قطن 100%",
-                desc: "قطن خالص 100%",
+                desc: "",
                 badges: [
                     { type: "price", text: "السعر: 155 ج.م" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
@@ -126,7 +126,7 @@ const suppliersData = [
     {
         id: "c-5",
         name: "شركة عبده لانش",
-        tag: "توريدات أقمشة قطن",
+        tag: "أقمشة قطن 100%",
         address: "توريدات أقمشة - جسر السويس والمناطق المجاورة",
         mapsQuery: "جسر السويس عبد لانش توريدات أقمشة",
         category: ["قطن", "فاشل وتر بروف"],
@@ -135,7 +135,7 @@ const suppliersData = [
         products: [
             {
                 title: "قماش قطن 100%",
-                desc: "خامة قطن توريدات خاصة",
+                desc: "",
                 badges: [
                     { type: "price", text: "السعر: 160 ج.م" },
                     { type: "spec", text: "العرض: 150 سم", icon: "fa-ruler-horizontal" },
@@ -160,7 +160,7 @@ const suppliersData = [
         products: [
             {
                 title: "جباردين ناعم",
-                desc: "خامة ناعمة لتوريدات المصانع والملابس",
+                desc: "",
                 badges: [
                     { type: "price", text: "السعر: 61 ج.م / متر" },
                     { type: "spec", text: "العرض: 160 سم", icon: "fa-ruler-horizontal" },
@@ -169,7 +169,7 @@ const suppliersData = [
             },
             {
                 title: "جباردين سبان",
-                desc: "خامة سبان متينة وعالية التحمل",
+                desc: "",
                 badges: [
                     { type: "price", text: "السعر: 97 ج.م / متر" },
                     { type: "spec", text: "العرض: 160 سم", icon: "fa-ruler-horizontal" },
@@ -344,7 +344,7 @@ function createSupplierCardHTML(supplier) {
 
     const contactsHTML = supplier.contacts && supplier.contacts.length > 0 ? supplier.contacts.map(c => {
         if (c.type === "whatsapp") {
-            const waUrl = `https://wa.me/${c.waNum || ('2' + c.phone)}?text=${encodeURIComponent('مرحباً، أستفسر عن أسعار الأقمشة المتاحة لديكم')}`;
+            const waUrl = `https://wa.me/${c.waNum || ('2' + c.phone)}?text=${encodeURIComponent('مرحباً، أستفسر عن أسعار خامات أقمشة الملابس الطبية المتاحة لديكم')}`;
             return `
                 <div class="contact-action-row">
                     <a href="${waUrl}" target="_blank" class="btn-contact btn-whatsapp" title="محادثة واتساب">
@@ -565,8 +565,8 @@ function setupEventListeners() {
     navShare.addEventListener("click", () => {
         if (navigator.share) {
             navigator.share({
-                title: "دليل موردين الأقمشة - جسر السويس",
-                text: "دليل أسعار وبيانات تواصل موردي ومصانع الأقمشة في جسر السويس",
+                title: "دليل موردين أقمشة الملابس الطبية - جسر السويس",
+                text: "دليل أسعار وبيانات تواصل موردي أقمشة السكرابات والبالطوهات الطبية في جسر السويس",
                 url: window.location.href
             }).catch(() => {});
         } else {
